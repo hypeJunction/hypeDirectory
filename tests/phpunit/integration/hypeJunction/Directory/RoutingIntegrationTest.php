@@ -20,8 +20,8 @@ class RoutingIntegrationTest extends IntegrationTestCase {
      * @return void
      */
     public function testResourceViewsExist(): void {
-        $this->assertTrue(elgg_view_exists('resources/members/index'));
-        $this->assertTrue(elgg_view_exists('resources/members/search'));
+        $this->assertTrue(\elgg_view_exists('resources/members/index'));
+        $this->assertTrue(\elgg_view_exists('resources/members/search'));
     }
 
     /**
@@ -30,7 +30,7 @@ class RoutingIntegrationTest extends IntegrationTestCase {
     public function testListingViewsExist(): void {
         foreach (['all', 'alpha', 'newest', 'popular', 'online'] as $type) {
             $this->assertTrue(
-                elgg_view_exists("members/listing/$type"),
+                \elgg_view_exists("members/listing/$type"),
                 "members/listing/$type view should exist"
             );
         }
@@ -40,14 +40,14 @@ class RoutingIntegrationTest extends IntegrationTestCase {
      * @return void
      */
     public function testFilterAndSidebarViewsExist(): void {
-        $this->assertTrue(elgg_view_exists('members/filter'));
-        $this->assertTrue(elgg_view_exists('members/sidebar'));
+        $this->assertTrue(\elgg_view_exists('members/filter'));
+        $this->assertTrue(\elgg_view_exists('members/sidebar'));
     }
 
     /**
      * @return void
      */
     public function testPluginSettingsViewExists(): void {
-        $this->assertTrue(elgg_view_exists('plugins/hypeDirectory/settings'));
+        $this->assertTrue(\elgg_view_exists('plugins/hypeDirectory/settings'));
     }
 }

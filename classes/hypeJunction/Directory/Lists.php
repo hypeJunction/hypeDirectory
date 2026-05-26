@@ -18,8 +18,8 @@ class Lists {
 			return;
 		}
 
-		if (elgg_view_exists("members/listing/$event->getType()")) {
-			return elgg_view("members/listing/$event->getType()", $event->getParams());
+		if (\elgg_view_exists("members/listing/$event->getType()")) {
+			return \elgg_view("members/listing/$event->getType()", $event->getParams());
 		}
 	}
 }
