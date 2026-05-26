@@ -18,7 +18,7 @@ class HookRegistrationIntegrationTest extends IntegrationTestCase {
      * @return void
      */
     public function testMembersConfigTabsHookRegistered(): void {
-        $hooks = _elgg_services()->hooks;
+        $hooks = \_elgg_services()->hooks;
         $registered = $hooks->hasHandler('members:config', 'tabs');
         $this->assertTrue($registered, 'hypeDirectory should register members:config/tabs hook');
     }
@@ -27,7 +27,7 @@ class HookRegistrationIntegrationTest extends IntegrationTestCase {
      * @return void
      */
     public function testMembersListAllHookRegistered(): void {
-        $hooks = _elgg_services()->hooks;
+        $hooks = \_elgg_services()->hooks;
         $this->assertTrue(
             $hooks->hasHandler('members:list', 'all'),
             'hypeDirectory should register members:list/all hook'
@@ -38,7 +38,7 @@ class HookRegistrationIntegrationTest extends IntegrationTestCase {
      * @return void
      */
     public function testSiteMenuRegisterHookRegistered(): void {
-        $hooks = _elgg_services()->hooks;
+        $hooks = \_elgg_services()->hooks;
         $this->assertTrue(
             $hooks->hasHandler('register', 'menu:site'),
             'hypeDirectory should register register/menu:site hook'

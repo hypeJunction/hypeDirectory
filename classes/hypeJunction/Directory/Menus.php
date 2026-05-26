@@ -15,10 +15,10 @@ class Menus {
 	 * @return array
 	 */
 	public static function getTabs($selected = '', $filter = true) {
-		$tabs = elgg_trigger_plugin_hook('members:config', 'tabs', null, []);
+		$tabs = \elgg_trigger_plugin_hook('members:config', 'tabs', null, []);
 		foreach ($tabs as $name => $tab) {
-			$priority = elgg_extract('priority', $tab, 1);
-			$priority = elgg_get_plugin_setting("tab:$name", 'hypedirectory', $priority);
+			$priority = \elgg_extract('priority', $tab, 1);
+			$priority = \elgg_get_plugin_setting("tab:$name", 'hypedirectory', $priority);
 			if ($filter && !$priority) {
 				unset($tabs[$name]);
 				continue;
@@ -54,7 +54,7 @@ class Menus {
 
 
 		$return['all'] = [
-			'title' => elgg_echo('members:title:all'),
+			'title' => \elgg_echo('members:title:all'),
 			'url' => 'members/all',
 		];
 

@@ -19,7 +19,7 @@ class ViewRenderIntegrationTest extends IntegrationTestCase {
      * @return void
      */
     public function testFilterViewRendersWithoutError(): void {
-        $output = elgg_view('members/filter', ['filter_context' => 'all']);
+        $output = \elgg_view('members/filter', ['filter_context' => 'all']);
         $this->assertIsString($output);
     }
 
@@ -27,7 +27,7 @@ class ViewRenderIntegrationTest extends IntegrationTestCase {
      * @return void
      */
     public function testSidebarViewRendersWithoutError(): void {
-        $output = elgg_view('members/sidebar', ['filter_context' => 'all']);
+        $output = \elgg_view('members/sidebar', ['filter_context' => 'all']);
         $this->assertIsString($output);
     }
 
@@ -35,7 +35,7 @@ class ViewRenderIntegrationTest extends IntegrationTestCase {
      * @return void
      */
     public function testListingAllViewRendersWithoutError(): void {
-        $output = elgg_view('members/listing/all', [
+        $output = \elgg_view('members/listing/all', [
             'options' => [
                 'type' => 'user',
                 'limit' => 1,
@@ -48,7 +48,7 @@ class ViewRenderIntegrationTest extends IntegrationTestCase {
      * @return void
      */
     public function testListingOnlineViewRendersWithoutError(): void {
-        $output = elgg_view('members/listing/online', [
+        $output = \elgg_view('members/listing/online', [
             'options' => [
                 'type' => 'user',
                 'limit' => 1,
