@@ -11,11 +11,11 @@ use Elgg\IntegrationTestCase;
 class TabsIntegrationTest extends IntegrationTestCase {
 
     public function up() {
-        elgg_register_event_handler('members:config', 'tabs', [Menus::class, 'prepareTabs'], 999);
+        \elgg_register_event_handler('members:config', 'tabs', [Menus::class, 'prepareTabs'], 999);
     }
 
     public function down() {
-        elgg_unregister_event_handler('members:config', 'tabs', [Menus::class, 'prepareTabs']);
+        \elgg_unregister_event_handler('members:config', 'tabs', [Menus::class, 'prepareTabs']);
     }
 
     /**
@@ -32,7 +32,7 @@ class TabsIntegrationTest extends IntegrationTestCase {
      * @return void
      */
     public function testPluginSettingsCanHideTab(): void {
-        $plugin = elgg_get_plugin_from_id('hypedirectory');
+        $plugin = \elgg_get_plugin_from_id('hypedirectory');
         if (!$plugin) {
             $this->markTestSkipped('hypeDirectory plugin not installed in test DB');
         }
@@ -56,7 +56,7 @@ class TabsIntegrationTest extends IntegrationTestCase {
      * @return void
      */
     public function testDefaultSortSettingAvailable(): void {
-        $plugin = elgg_get_plugin_from_id('hypedirectory');
+        $plugin = \elgg_get_plugin_from_id('hypedirectory');
         if (!$plugin) {
             $this->markTestSkipped('hypeDirectory plugin not installed in test DB');
         }
