@@ -18,8 +18,9 @@ class Lists {
 			return;
 		}
 
-		if (\elgg_view_exists("members/listing/$hook->getType()")) {
-			return \elgg_view("members/listing/$hook->getType()", $hook->getParams());
+		$type = $hook->getType();
+		if (\elgg_view_exists("members/listing/$type")) {
+			return \elgg_view("members/listing/$type", $hook->getParams());
 		}
 	}
 }
