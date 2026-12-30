@@ -1,6 +1,5 @@
 {
     "name": "hypejunction/hypedirectory",
-    "version": "3.0.0",
     "type": "elgg-plugin",
     "description": "Improved members pages for Elgg",
     "homepage": "http://hypejunction.com",
